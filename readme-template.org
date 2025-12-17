@@ -1,0 +1,111 @@
+# (and (require 'orgreadme-fy) (orgreadme-fy-make-new-readme))
+# To create README.org and open it, simply C-x C-e right here ^
+#
+#+title:   Awhile
+#+options: prop:t  num:nil  eval:no  -:nil  toc:nil  timestamp:nil
+#+toc:     headlines t
+
+* Overview
+:PROPERTIES:
+:custom_id:          overview
+:END:
+
+Awhile calculates the difference between two moments in time and then displays it in one of a few available formats.
+When a second moment is not given, it's assumed to be "now".
+
+You can customize how you want to display a time difference: long or short, exact or fuzzy, how many and which units to use, etc.
+
+You can also directly convert seconds to one of these formats.
+
+And you can convert these formatted outputs back to seconds, or to one of the other formats.
+
+* Installation
+:PROPERTIES:
+:custom_id:          installation
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
+
+Having downloaded and installed the package and its dependencies, adapt the configurations below to your =init.el= file.
+
+#+begin_src emacs-lisp :exports code
+(use-package awhile :demand t)
+#+end_src
+
+Alternatively, if you don't have =use-package=:
+#+begin_src emacs-lisp :exports code
+(require 'awhile)
+#+end_src
+
+* Summary of callables
+:PROPERTIES:
+:custom_id:          summary-of-callables
+:END:
+
+Here's an overview of this package's callables:
+
+#+begin_src emacs-lisp :exports results :results raw
+(orgreadme-fy-libfile->orgstr
+ "awhile.el"
+ (list :describe-fun  #'awhile--describe
+       :output-type   'table
+       :exclude-pred  (lambda (fun)
+                        (s-match "--" fun))))
+#+end_src
+
+They are described in more detail below.
+
+#+begin_src emacs-lisp :exports results :results raw
+(orgreadme-fy-libfile->orgstr
+ "awhile.el"
+ (list :root-level    1
+       :describe-fun  #'awhile--describe
+       :output-type   'describe
+       :exclude-pred  (lambda (fun)
+                        (--remove (s-match "overview-examples" fun)
+                                  (s-match "--" fun)))
+       :only-with-examples  nil))
+#+end_src
+* Contributing
+:PROPERTIES:
+:custom_id:          contributing
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
+
+* News
+:PROPERTIES:
+:custom_id:          news
+:END:
+** =0.3.0=
+:PROPERTIES:
+:custom_id:          news-0.3.0
+:END:
+*** Release
+
+* See also
+:PROPERTIES:
+:custom_id:          see-also
+:END:
+
+** Other packages
+:PROPERTIES:
+:custom_id:          other-packages
+:END:
+
+[[https://flandrew.srht.site/listful/sw-bash-fromnow.html][FromNow]] is my Bash implementation of the same idea. I wrote it first, then thought I might as well translate it and adapt it to Emacs Lisp — so here we are.
+
+You can integrate =awhile='s examples into Help or Helpful buffers with [[https://flandrew.srht.site/listful/sw-emacs-democratize.html][Democratize]], which also offers examples from =xht=, =dash=, =s=, =f=, and native Emacs libraries.
+
+* License
+:PROPERTIES:
+:custom_id:          license
+:END:
+This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
+
+Therefore, license and copyright information can be found in:
+- each file's comment header, or
+- an adjacent file of the same name with the additional extension =.license=, or
+- the =.reuse/dep5= file
+
+The full text of the licenses can be found in the =LICENSES= subdirectory.
